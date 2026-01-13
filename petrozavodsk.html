@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Петрозаводск | Россия в коробке</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .box-header {
+            padding: 80px 0 40px;
+            background-color: var(--light-red);
+        }
+
+        .box-header-content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .box-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .box-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .box-info {
+            flex: 1;
+        }
+
+        .box-title {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .box-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 30px;
+        }
+
+        .box-description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .box-details {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .city-history {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+
+        .composition {
+            margin-bottom: 60px;
+        }
+
+        .composition-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .composition-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            border-left: 4px solid var(--red);
+        }
+
+        .item-icon {
+            font-size: 2rem;
+            color: var(--red);
+            min-width: 50px;
+        }
+
+        .passport-info {
+            background-color: var(--light-red);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 60px 0;
+            border: 2px solid var(--red);
+        }
+
+        .passport-info h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .passport-info h3 i {
+            color: var(--red);
+        }
+
+        .passport-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .passport-step {
+            text-align: center;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--red);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .discount-banner {
+            background-color: var(--red);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .discount-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .discount-banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .order-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .order-section h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .box-header-content {
+                flex-direction: column;
+            }
+            
+            .box-title {
+                font-size: 2.2rem;
+            }
+            
+            .box-price {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .passport-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Россия в коробке</h1>
+                    <p>Подарочные боксы-путешествия</p>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="index.html#cities">Боксы</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <a href="index.html">Главная</a> &gt; 
+            <a href="index.html#cities">Боксы</a> &gt; 
+            <span>Петрозаводск</span>
+        </div>
+    </div>
+
+    <!-- Заголовок бокса -->
+    <section class="box-header">
+        <div class="container">
+            <div class="box-header-content">
+                <div class="box-image">
+                    <img src="images/petrozavodsk.jpg">
+                </div>
+                <div class="box-info">
+                    <h1 class="box-title">Петрозаводск</h1>
+                    <div class="box-price">4 900 ₽</div>
+                    <p class="box-description">Карельский дух — бокс, посвященный столице Карелии. Погрузитесь в атмосферу таинственных лесов, чистых озер и древних рун Русского Севера.</p>
+                    <a href="#order" class="btn" style="padding: 18px 50px; font-size: 1.2rem;">Заказать бокс</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Детали бокса -->
+    <section class="box-details">
+        <div class="container">
+            <div class="city-history">
+                <h2 class="section-title">История Петрозаводска</h2>
+                <p>Петрозаводск был основан в 1703 году Петром I как поселение при оружейном заводе. Город стал промышленным центром Русского Севера, но сохранил особую атмосферу карельской культуры и природы.</p>
+                <p>Расположенный на берегу Онежского озера, второго по величине в Европе, Петрозаводск является воротами в удивительный мир Карелии — край лесов, озер, водопадов и древних петроглифов. Город соединяет в себе промышленную историю и природную магию, современность и древние традиции.</p>
+            </div>
+
+            <div class="composition">
+                <h2 class="section-title">Что входит в бокс</h2>
+                <div class="composition-items">
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div>
+                            <h3>Кабошон из карельской березы</h3>
+                            <p>Уникальный амулет с природным рисунком дерева</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div>
+                            <h3>Карельские калитки</h3>
+                            <p>Традиционные открытые пирожки с разными начинками</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3>Сборник карело-финских рун</h3>
+                            <p>Эпические сказания "Калевалы" в красивом оформлении</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div>
+                            <h3>Карта-схема маршрута</h3>
+                            <p>По островам Кижи и Валаам с историческими справками</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <h3>Иван-чай от карельских травников</h3>
+                            <p>Традиционный ферментированный чай с местными травами</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div>
+                            <h3>Диск с народной музыкой Карелии</h3>
+                            <p>Кантеле и йохинг в современной обработке</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Паспорт путешественника -->
+            <div class="passport-info">
+                <h3><i class="fas fa-passport"></i> Паспорт путешественника</h3>
+                <p>Каждый бокс включает специальный «Паспорт путешественника» — ваш ключ к дополнительным бонусам и скидкам!</p>
+                
+                <div class="passport-steps">
+                    <div class="passport-step">
+                        <div class="step-number">1</div>
+                        <h4>Посетите партнерские места</h4>
+                        <p>Воспользуйтесь картой из бокса и посетите 2 партнерских музея и 2 ресторана в Петрозаводске</p>
+                    </div>
+                    <div class="passport-step">
+                        <div class="step-number">2</div>
+                        <h4>Соберите печати</h4>
+                        <p>В каждом месте получите уникальную печать в ваш Паспорт путешественника</p>
+                    </div>
+                    <div class="passport-step">
+                        <div class="step-number">3</div>
+                        <h4>Получите скидки</h4>
+                        <p>За полную коллекцию печатей получите скидку 10% у партнеров или 15% на следующий бокс</p>
+                    </div>
+                </div>
+                
+                <p><strong>Партнеры в Петрозаводске:</strong> Национальный музей Республики Карелия, Музей изобразительных искусств, ресторан карельской кухни "Карельская горница", кафе "Ягель" с северными деликатесами.</p>
+                <p><strong>Бонус:</strong> За полную коллекцию печатей также получаете бесплатный доступ к онлайн-курсу по основам карельского языка и мифологии.</p>
+                <p><strong>Важно:</strong> Акция действует в течение 6 месяцев с момента покупки бокса.</p>
+            </div>
+
+            <!-- Баннер со скидкой -->
+            <div class="discount-banner">
+                <h2>Почему выбирают Карелию?</h2>
+                <p><strong>Уникальная природа:</strong> 60 тысяч озер и вековые леса</p>
+                <p><strong>Культурное наследие:</strong> Древние руны и деревянное зодчество</p>
+                <p><strong>Экологичность:</strong> Чистейший воздух и натуральные материалы</p>
+                <p><strong>Мистическая атмосфера:</strong> Легенды и предания древней земли</p>
+            </div>
+
+            <!-- Заказ -->
+            <div class="order-section" id="order">
+                <h2>Заказать бокс «Петрозаводск»</h2>
+                <p>Доставка по всей России. Оплата при получении или онлайн.</p>
+                <a href="contact.html" class="btn" style="padding: 20px 60px; font-size: 1.3rem;">Заказать за 4 900 ₽</a>
+                <p style="margin-top: 20px; color: #666;">Или свяжитесь с нами для оформления заказа</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Россия в коробке</h3>
+                    <p>Тематические подарочные боксы-путешествия с социальной миссией</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О проекте</a></li>
+                        <li><a href="index.html#cities">Боксы</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+79005598622">+7 (900) 559-86-22</a></li>
+                        <li><a href="mailto:info@russia-in-box.ru">info@russia-in-box.ru</a></li>
+                        <li>г. Вологда</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 "Россия в коробке". Все права защищены.</p>
+                <p>ИП Федулова Софья Андреевна</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

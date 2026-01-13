@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вологда | Россия в коробке</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .box-header {
+            padding: 80px 0 40px;
+            background-color: var(--light-red);
+        }
+
+        .box-header-content {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .box-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .box-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .box-info {
+            flex: 1;
+        }
+
+        .box-title {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .box-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 30px;
+        }
+
+        .box-description {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .box-details {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .city-history {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+
+        .composition {
+            margin-bottom: 60px;
+        }
+
+        .composition-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .composition-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background-color: var(--gray);
+            border-radius: 10px;
+            border-left: 4px solid var(--red);
+        }
+
+        .item-icon {
+            font-size: 2rem;
+            color: var(--red);
+            min-width: 50px;
+        }
+
+        .passport-info {
+            background-color: var(--light-red);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 60px 0;
+            border: 2px solid var(--red);
+        }
+
+        .passport-info h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .passport-info h3 i {
+            color: var(--red);
+        }
+
+        .passport-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .passport-step {
+            text-align: center;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--red);
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .discount-banner {
+            background-color: var(--red);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .discount-banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .discount-banner p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .order-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .order-section h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .box-header-content {
+                flex-direction: column;
+            }
+            
+            .box-title {
+                font-size: 2.2rem;
+            }
+            
+            .box-price {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .passport-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Россия в коробке</h1>
+                    <p>Подарочные боксы-путешествия</p>
+                </div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О проекте</a></li>
+                    <li><a href="index.html#cities">Боксы</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <a href="index.html">Главная</a> &gt; 
+            <a href="index.html#cities">Боксы</a> &gt; 
+            <span>Вологда</span>
+        </div>
+    </div>
+
+    <!-- Заголовок бокса -->
+    <section class="box-header">
+        <div class="container">
+            <div class="box-header-content">
+                <div class="box-image">
+                    <img src="images/vologda.jpg">
+                </div>
+                <div class="box-info">
+                    <h1 class="box-title">Вологда</h1>
+                    <div class="box-price">4 900 ₽</div>
+                    <p class="box-description">Ремесленная слобода — бокс, посвященный столице русского кружева и масла. Откройте для себя мир традиционных ремесел и северного гостеприимства.</p>
+                    <a href="#order" class="btn" style="padding: 18px 50px; font-size: 1.2rem;">Заказать бокс</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Детали бокса -->
+    <section class="box-details">
+        <div class="container">
+            <div class="city-history">
+                <h2 class="section-title">История Вологды</h2>
+                <p>Вологда — один из древнейших городов Русского Севера, основанный в 1147 году. Город был важным торговым центром на пути к Белому морю, что способствовало развитию ремесел и культурного обмена.</p>
+                <p>Сегодня Вологда известна как "столица русского кружева" и "масляная столица России". Город сохранил уникальную деревянную архитектуру, атмосферу провинциального уюта и традиции народных промыслов. Вологда — это место, где время замедляет свой бег, а мастерство передается из поколения в поколение.</p>
+            </div>
+
+            <div class="composition">
+                <h2 class="section-title">Что входит в бокс</h2>
+                <div class="composition-items">
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-holly-berry"></i>
+                        </div>
+                        <div>
+                            <h3>Рождественский венок ручной работы</h3>
+                            <p>С традиционными вологодскими мотивами</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-cookie"></i>
+                        </div>
+                        <div>
+                            <h3>Пряники-козули</h3>
+                            <p>С традиционной росписью по старинным рецептам</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <h3>Альбом о великоустюгском серебре</h3>
+                            <p>История знаменитого промысла с иллюстрациями</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div>
+                            <h3>Карта «Тропа Деда Мороза»</h3>
+                            <p>С заданиями для детей и маршрутом по ремесленным мастерским</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-mitten"></i>
+                        </div>
+                        <div>
+                            <h3>Варежки с народной вышивкой</h3>
+                            <p>Традиционный вологодский узор "птица счастья"</p>
+                        </div>
+                    </div>
+                    <div class="composition-item">
+                        <div class="item-icon">
+                            <i class="fas fa-mug-hot"></i>
+                        </div>
+                        <div>
+                            <h3>Травяной сбор «Устюгское тепло»</h3>
+                            <p>Травы Русского Севера для согревающего чая</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Паспорт путешественника -->
+            <div class="passport-info">
+                <h3><i class="fas fa-passport"></i> Паспорт путешественника</h3>
+                <p>Каждый бокс включает специальный «Паспорт путешественника» — ваш ключ к дополнительным бонусам и скидкам!</p>
+                
+                <div class="passport-steps">
+                    <div class="passport-step">
+                        <div class="step-number">1</div>
+                        <h4>Посетите партнерские места</h4>
+                        <p>Воспользуйтесь картой из бокса и посетите 2 партнерских музея и 2 ресторана в Вологде</p>
+                    </div>
+                    <div class="passport-step">
+                        <div class="step-number">2</div>
+                        <h4>Соберите печати</h4>
+                        <p>В каждом месте получите уникальную печать в ваш Паспорт путешественника</p>
+                    </div>
+                    <div class="passport-step">
+                        <div class="step-number">3</div>
+                        <h4>Получите скидки</h4>
+                        <p>За полную коллекцию печатей получите скидку 10% у партнеров или 15% на следующий бокс</p>
+                    </div>
+                </div>
+                
+                <p><strong>Партнеры в Вологде:</strong> Музей кружева, Архитектурно-этнографический музей, ресторан русской кухни "Русская изба", кафе "Вологодские узоры" с местными специалитетами.</p>
+                <p><strong>Бонус:</strong> За полную коллекцию печатей получаете письмо от Деда Мороза (Великий Устюг) с печатью и приглашение на мастер-класс по росписи пряников в вологодской мастерской.</p>
+                <p><strong>Важно:</strong> Акция действует в течение 6 месяцев с момента покупки бокса.</p>
+            </div>
+
+            <!-- Баннер со скидкой -->
+            <div class="discount-banner">
+                <h2>Почему выбирают Вологду?</h2>
+                <p><strong>Ремесленные традиции:</strong> Мировое признание вологодского кружева</p>
+                <p><strong>Гастрономическое наследие:</strong> Знаменитое вологодское масло и северная кухня</p>
+                <p><strong>Деревянное зодчество:</strong> Уникальная резьба по дереву</p>
+                <p><strong>Новогодняя сказка:</strong> Близость к родине Деда Мороза</p>
+            </div>
+
+            <!-- Заказ -->
+            <div class="order-section" id="order">
+                <h2>Заказать бокс «Вологда»</h2>
+                <p>Доставка по всей России. Оплата при получении или онлайн.</p>
+                <a href="contact.html" class="btn" style="padding: 20px 60px; font-size: 1.3rem;">Заказать за 4 900 ₽</a>
+                <p style="margin-top: 20px; color: #666;">Или свяжитесь с нами для оформления заказа</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Россия в коробке</h3>
+                    <p>Тематические подарочные боксы-путешествия с социальной миссией</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О проекте</a></li>
+                        <li><a href="index.html#cities">Боксы</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><a href="tel:+79005598622">+7 (900) 559-86-22</a></li>
+                        <li><a href="mailto:info@russia-in-box.ru">info@russia-in-box.ru</a></li>
+                        <li>г. Вологда</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 "Россия в коробке". Все права защищены.</p>
+                <p>ИП Федулова Софья Андреевна</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобильное меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
